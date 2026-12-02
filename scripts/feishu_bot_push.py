@@ -17,12 +17,14 @@ import sys
 import urllib.error
 import urllib.request
 
+from alphasift.jsonutil import dumps_strict_json
+
 FEISHU_BASE = "https://open.feishu.cn/open-apis"
 MAX_CARD_CHARS = 12000
 
 
 def _post(url: str, payload: dict, token: str | None = None, timeout: int = 20) -> dict:
-    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    data = dumps_strict_json(payload, indent=None).encode("utf-8")
     headers = {"Content-Type": "application/json; charset=utf-8"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -47,7 +49,7 @@ def send(receive_id: str, receive_id_type: str, msg_type: str, content: dict, to
         {
             "receive_id": receive_id,
             "msg_type": msg_type,
-            "content": json.dumps(content, ensure_ascii=False),
+            "content": dumps_strict_json(content, indent=None),
         },
         token=token,
     )

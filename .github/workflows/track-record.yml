@@ -360,6 +360,19 @@ jobs:
               --explain || echo "::warning::daily-report skipped"
           fi
 
+      # 自建应用机器人私聊推送（不需要建群，也不依赖 NOTIFY_URLS）
+      - name: Push to Feishu app bot
+        if: (steps.session.outputs.session == 'asia' || steps.session.outputs.session == 'rebuild') && steps.cn_date.outputs.cn_market_state != 'holiday'
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_OPEN_ID: ${{ secrets.FEISHU_OPEN_ID }}
+          FEISHU_CHAT_ID: ${{ secrets.FEISHU_CHAT_ID }}
+          FEISHU_CARD_TITLE: ${{ vars.FEISHU_CARD_TITLE }}
+        run: |
+          python3 scripts/feishu_bot_push.py track/site/daily_card.md \
+            || echo "::warning::feishu app-bot push failed"
+
       - name: US market digest push
         if: steps.session.outputs.session == 'us'
         env:

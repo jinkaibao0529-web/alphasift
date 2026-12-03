@@ -12,7 +12,7 @@ name: Track record
 
 on:
   schedule:
-    - cron: "30 10 * * 1-5" # asia: 18:30 Beijing, after CN/HK/JP/KR/TW (and IN at 18:00) close
+    - cron: "37 10 * * 1-5" # asia: 18:37 Beijing (off the half-hour, GitHub drops runs at busy slots)
     # us session cron removed on purpose: A-share only. Trigger manually with session=us if needed.
   workflow_dispatch:
     inputs:
